@@ -1,0 +1,478 @@
+.book-your-stay {
+  --byc-bg: #fff;
+  --byc-head-bg: #f3f3f3;
+  --byc-text: #131313;
+  --byc-muted: #6b6b6b;
+  --byc-line: #dcdcdc;
+  --byc-accent: #f0b43c;
+  --byc-accent-soft: #fbe9bd;
+  --byc-link: #3b63fb;
+  --byc-pad: 12px;
+
+  max-width: 375px;
+  margin: 0 auto;
+  color: var(--byc-text);
+  font-family: var(--body-font-family);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.book-your-stay .byc-card {
+  background: var(--byc-bg);
+  border: 1px solid var(--byc-line);
+  border-radius: 8px;
+  padding: var(--byc-pad);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.book-your-stay .byc-title {
+  margin: 0 0 10px;
+  font-family: var(--body-font-family);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* steps (accordion) */
+.book-your-stay .byc-step {
+  border: 1px solid var(--byc-line);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  background: var(--byc-bg);
+  overflow: hidden;
+}
+
+.book-your-stay .byc-step.is-open {
+  box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
+}
+
+.book-your-stay .byc-card button.byc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.book-your-stay .byc-card button.byc-head:hover {
+  background: var(--byc-head-bg);
+}
+
+.book-your-stay .byc-step.is-open .byc-head {
+  background: var(--byc-head-bg);
+}
+
+.book-your-stay .byc-icon,
+.book-your-stay .byc-chev {
+  display: inline-flex;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--byc-muted);
+}
+
+.book-your-stay .byc-icon svg,
+.book-your-stay .byc-chev svg,
+.book-your-stay .byc-nav svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.book-your-stay .byc-chev {
+  width: 14px;
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+
+.book-your-stay .byc-step.is-open .byc-chev {
+  transform: rotate(180deg);
+}
+
+.book-your-stay .byc-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.book-your-stay .byc-label {
+  color: var(--byc-muted);
+  font-size: 11px;
+}
+
+.book-your-stay .byc-value {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-your-stay .byc-panel {
+  padding: 4px 12px 12px;
+  border-top: 1px solid var(--byc-line);
+}
+
+.book-your-stay .byc-panel[hidden] {
+  display: none;
+}
+
+/* towers */
+.book-your-stay .byc-towers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-your-stay .byc-tower {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--byc-line);
+  cursor: pointer;
+}
+
+.book-your-stay .byc-tower-img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--byc-head-bg);
+}
+
+.book-your-stay .byc-tower-img picture,
+.book-your-stay .byc-tower-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-your-stay .byc-tower-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.book-your-stay .byc-tower-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.book-your-stay .byc-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--byc-link);
+  border-radius: 50%;
+  color: var(--byc-link);
+  font-size: 8px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.book-your-stay .byc-tower-desc {
+  color: var(--byc-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.book-your-stay .byc-check {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 0 0 auto;
+  accent-color: var(--byc-accent);
+  cursor: pointer;
+}
+
+.book-your-stay .byc-check:disabled {
+  cursor: not-allowed;
+}
+
+/* dates */
+.book-your-stay .byc-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+
+.book-your-stay .byc-month {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.book-your-stay .byc-card button.byc-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--byc-text);
+  border-radius: 50%;
+  background: var(--byc-bg);
+  color: var(--byc-text);
+}
+
+.book-your-stay .byc-card button.byc-nav:disabled {
+  border-color: var(--byc-line);
+  color: var(--byc-line);
+  background: transparent;
+}
+
+.book-your-stay .byc-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px 0;
+  text-align: center;
+  font-size: 11px;
+}
+
+.book-your-stay .byc-wd {
+  padding: 4px 0;
+  color: var(--byc-muted);
+  font-weight: 600;
+}
+
+.book-your-stay .byc-card button.byc-day {
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--byc-text);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.book-your-stay .byc-card button.byc-day:disabled {
+  color: var(--byc-line);
+  cursor: default;
+}
+
+.book-your-stay .byc-card button.byc-day.is-range {
+  border-radius: 0;
+  background: var(--byc-accent-soft);
+}
+
+.book-your-stay .byc-card button.byc-day.is-selected {
+  background: var(--byc-accent);
+  color: #131313;
+  font-weight: 600;
+}
+
+.book-your-stay .byc-card button.byc-day:hover:not(:disabled) {
+  background: var(--byc-head-bg);
+}
+
+/* rooms & guests */
+.book-your-stay .byc-room {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--byc-line);
+}
+
+.book-your-stay .byc-room-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.book-your-stay .byc-room-title {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.book-your-stay .byc-max {
+  color: var(--byc-muted);
+  font-size: 10px;
+}
+
+.book-your-stay .byc-card button.byc-remove {
+  margin: 0 0 0 auto;
+  padding: 2px 10px;
+  border: 1px solid var(--byc-text);
+  border-radius: 999px;
+  background: var(--byc-bg);
+  color: var(--byc-text);
+  font-size: 11px;
+}
+
+.book-your-stay .byc-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.book-your-stay .byc-step-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.book-your-stay .byc-step-title {
+  font-size: 13px;
+}
+
+.book-your-stay .byc-step-sub {
+  color: var(--byc-muted);
+  font-size: 10px;
+}
+
+.book-your-stay .byc-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.book-your-stay .byc-card button.byc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.book-your-stay .byc-card button.byc-btn.is-plus {
+  background: var(--byc-accent);
+  color: #131313;
+}
+
+.book-your-stay .byc-card button.byc-btn.is-minus {
+  background: var(--byc-head-bg);
+  color: var(--byc-text);
+}
+
+.book-your-stay .byc-card button.byc-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.book-your-stay .byc-count {
+  min-width: 14px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.book-your-stay .byc-card button.byc-add {
+  margin: 4px 0 0;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--byc-link);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.book-your-stay .byc-card button.byc-add:disabled {
+  color: var(--byc-muted);
+}
+
+/* footer CTA */
+.book-your-stay .byc-foot {
+  margin-top: 12px;
+}
+
+.book-your-stay a.byc-cta:any-link {
+  display: block;
+  padding: 10px;
+  border-radius: 4px;
+  background: var(--byc-accent);
+  color: #131313;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.book-your-stay a.byc-cta:any-link:hover {
+  background: #e0a42e;
+  color: #131313;
+  text-decoration: none;
+}
+
+.book-your-stay :focus-visible {
+  outline: 2px solid var(--byc-link);
+  outline-offset: 2px;
+}
+
+/* variants */
+.book-your-stay.compact {
+  --byc-pad: 8px;
+}
+
+.book-your-stay.compact .byc-card button.byc-head {
+  padding: 6px 10px;
+}
+
+.book-your-stay.compact .byc-tower {
+  padding: 6px 0;
+}
+
+.book-your-stay.compact .byc-tower-img {
+  width: 44px;
+  height: 44px;
+}
+
+.book-your-stay.dark {
+  --byc-bg: #1e1e1e;
+  --byc-head-bg: #2a2a2a;
+  --byc-text: #f5f5f5;
+  --byc-muted: #a4a4a4;
+  --byc-line: #3a3a3a;
+  --byc-accent-soft: #4d3f1f;
+  --byc-link: #8fb0ff;
+}
+
+.book-your-stay.dark .byc-card button.byc-day.is-selected,
+.book-your-stay.dark .byc-card button.byc-btn.is-plus,
+.book-your-stay.dark a.byc-cta:any-link {
+  color: #131313;
+}
+
+@media (width >= 900px) {
+  .book-your-stay {
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-your-stay .byc-chev {
+    transition: none;
+  }
+}

@@ -15,7 +15,14 @@
       "hero",
       "cards",
       "columns",
-      "fragment"
+      "fragment",
+      "book-your-stay"
+    ]
+  },
+  {
+    "id": "book-your-stay",
+    "components": [
+      "tower"
     ]
   },
   {
